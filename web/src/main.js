@@ -90,10 +90,18 @@ async function showEnroll(token) {
 }
 
 async function showLogin(sessionId) {
+  let deviceLabel = 'Pardus bilgisayarı';
+  try {
+    const info = await jsonRequest(`${api}/login-sessions/${encodeURIComponent(sessionId)}/info`);
+    deviceLabel = info.deviceLabel || deviceLabel;
+  } catch (error) {
+    setView(`<h1>Giriş isteği geçersiz</h1><p class="status" data-message>${escapeHtml(error.message)}</p>`);
+    return;
+  }
   shell({
     eyebrow: 'BİLGİSAYAR GİRİŞ İSTEĞİ',
     title: 'Bilgisayarı onayla',
-    description: 'Bu istek PC KEY tarafından oluşturulmuş olmalı. Yalnızca kayıtlı passkey ile ve telefon kilidi doğrulaması sonrası onay verilebilir.',
+    description: `${deviceLabel} oturum açmak istiyor. Yalnızca bu isteği sen başlattıysan kayıtlı passkey ile onay ver.`,
     button: 'Face ID / telefon kilidi ile onayla',
     action: async () => {
       const button = root.querySelector('#action');
