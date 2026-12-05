@@ -27,3 +27,5 @@ jobs:
         run: npm run build
       - name: Smoke-test API startup
         run: bash scripts/smoke-test.sh
+      - name: Build container image
+        run: docker build -t pc-key:ci .
