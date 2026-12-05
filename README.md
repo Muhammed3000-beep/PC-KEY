@@ -1,32 +1,29 @@
-# PC-KEY (Gerçek Çalışan Versiyon)
+# PC-KEY (Gerçek ve Güvenli)
 
-Pardus XFCE / GNOME / ETAP için QR bağlantı sistemi.  
-**Sistem dosyalarına dokunmaz, kilit ekranını değiştirmez, bilgisayara zarar vermez.**
+Pardus XFCE / GNOME / ETAP için QR bağlantı sistemi.
+
+**Kesinlikle güvenli:**
+- Sistem dosyalarına dokunmaz
+- Kilit ekranını değiştirmez
+- Ctrl+C ile her an geri alınır
+- Veri silinmez, bilgisayar kapanmaz, çökmez
+- Masaüstü ve her şey normal kalır
+- Sadece QR gösterir ve kontrol bilgisi verir
 
 ## Dosyalar
-- `web/index.html` → Bağlantı dosyası oluşturur ve indirir
-- `web/registry.json` → Kayıtlı cihazlar (GitHub Pages’te durur)
-- `web/index1.html` → XFCE kontrol sayfası
-- `web/index2.html` → GNOME kontrol sayfası
-- `web/index3.html` → ETAP kontrol sayfası
-- `desktop/*.sh` → Gerçek QR gösterir
+- `web/index.html` → Bağlantı dosyası oluşturur
+- `web/registry.json` → Kayıtlı cihazlar
+- `web/index1.html` → XFCE
+- `web/index2.html` → GNOME
+- `web/index3.html` → ETAP
+- `desktop/*.sh` → Güvenli QR scriptleri
 
 ## Kullanım
-1. Repoyu GitHub’a yükle
-2. Settings → Pages → Source: main / `/web`
-3. Site açılır: `https://muhammed3000-beep.github.io/PC-KEY/`
-4. Sitede cihaz adı + sürüm seç → dosya indir
-5. İndirdiğin `.json` dosyasındaki bilgileri `registry.json` içine ekle ve tekrar push et
-6. Bilgisayarda:
+1. GitHub Pages aç (Settings → Pages → main / web)
+2. Siteden bağlantı dosyası oluştur
+3. Bilgisayarda:
    ```bash
-   sudo apt install qrencode
    chmod +x desktop/*.sh
-   ./desktop/xfce-kilit.sh   # veya gnome / etap
+   ./desktop/xfce-kilit.sh
    ```
-7. QR tara → telefonda aynı `.json` dosyasını seç
-8. Kontrol sırası çalışır → eşleşirse yeşil tik, eşleşmezse kırmızı çarpı
-
-## Gerçeklik notu
-- Dosya oluşturma, QR, sayfa kontrolü **gerçek**.
-- USB’ye otomatik yazma tarayıcı kısıtı yüzünden manuel kopyalama gerekir.
-- Bilgisayarın gerçek kilit ekranını açmak/kapatmak riskli olduğu için yapılmadı. Script sadece QR gösterir ve şifre sorar.
+4. İstediğin zaman Ctrl+C ile çık. Her şey normale döner.
