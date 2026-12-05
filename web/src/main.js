@@ -8,7 +8,7 @@ import './style.css';
 
 const root = document.querySelector('#app');
 const configuredApiBase = import.meta.env.VITE_API_BASE_URL || (import.meta.env.DEV ? '' : null);
-const api = configuredApiBase === null ? null : `${configuredApiBase.replace(/\\/+$/, '')}/api/v1`;
+const api = configuredApiBase === null ? null : configuredApiBase.replace(/\/+$/, '') + '/api/v1';
 
 function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, (ch) => ({
