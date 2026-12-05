@@ -2,7 +2,8 @@ import 'dotenv/config';
 import crypto from 'node:crypto';
 import path from 'node:path';
 import express from 'express';
-import helmet from 'helmet';\nimport cors from 'cors';
+import helmet from 'helmet';
+import cors from 'cors';
 import rateLimit from 'express-rate-limit';
 import {
   generateRegistrationOptions,
