@@ -35,6 +35,7 @@ db.exec(`
     status TEXT NOT NULL DEFAULT 'pending',
     created_at INTEGER NOT NULL,
     expires_at INTEGER NOT NULL,
+    device_label TEXT NOT NULL DEFAULT 'Pardus bilgisayarı',
     approved_credential_id TEXT,
     consumed_at INTEGER
   );
@@ -43,4 +44,9 @@ db.exec(`
 export function cleanupExpiredRows(now = Date.now()) {
   db.prepare('DELETE FROM enrollments WHERE expires_at <= ? OR used = 1').run(now);
   db.prepare("DELETE FROM login_sessions WHERE expires_at <= ? OR status = 'consumed'").run(now);
+}
+
+const loginSessionColumns = db.pragma('table_info(login_sessions)');
+if (!loginSessionColumns.some((column) => column.name === 'device_label')) {
+  db.exec("ALTER TABLE login_sessions ADD COLUMN device_label TEXT NOT NULL DEFAULT 'Pardus bilgisayarı'");
 }
