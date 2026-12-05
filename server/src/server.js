@@ -227,10 +227,12 @@ app.post('/api/v1/desktop/login-sessions', requireToken(DESKTOP_TOKEN), async (_
 
     const id = randomToken();
     const created = now();
+    const requestedLabel = typeof _req.body?.deviceLabel === 'string' ? _req.body.deviceLabel.trim() : '';
+    const deviceLabel = (requestedLabel || 'Pardus bilgisayarı').slice(0, 48);
     db.prepare(`
-      INSERT INTO login_sessions (id, challenge, options_json, created_at, expires_at)
-      VALUES (?, ?, ?, ?, ?)
-    `).run(id, options.challenge, JSON.stringify(options), created, created + 90_000);
+      INSERT INTO login_sessions (id, challenge, options_json, created_at, expires_at, device_label)
+      VALUES (?, ?, ?, ?, ?, ?)
+    `).run(id, options.challenge, JSON.stringify(options), created, created + 90_000, deviceLabel);
 
     res.status(201).json({
       sessionId: id,
@@ -240,6 +242,17 @@ app.post('/api/v1/desktop/login-sessions', requireToken(DESKTOP_TOKEN), async (_
   } catch (error) {
     next(error);
   }
+});
+
+app.get('/api/v1/login-sessions/:id/info', (req, res) => {
+  const row = db.prepare('SELECT * FROM login_sessions WHERE id = ?').get(req.params.id);
+  if (!row || row.expires_at <= now() || row.status !== 'pending') {
+    return res.status(410).json({ error: 'Login request expired or no longer pending.' });
+  }
+  res.json({
+    deviceLabel: row.device_label,
+    expiresInSeconds: Math.max(0, Math.ceil((row.expires_at - now()) / 1000))
+  });
 });
 
 app.get('/api/v1/login-sessions/:id/options', (req, res) => {
