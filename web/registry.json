@@ -1,0 +1,10 @@
+{
+  "devices": [
+    {
+      "deviceName": "İphone11",
+      "version": "xfce",
+      "connectionCode": "PK-DEMO1234",
+      "type": "pc-key-connection"
+    }
+  ]
+}
