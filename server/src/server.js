@@ -1,5 +1,6 @@
 import 'dotenv/config';
 import crypto from 'node:crypto';
+import path from 'node:path';
 import express from 'express';
 import helmet from 'helmet';
 import rateLimit from 'express-rate-limit';
@@ -330,6 +331,12 @@ app.get('/api/v1/desktop/login-sessions/:id', requireToken(DESKTOP_TOKEN), (req,
   }
   res.json({ status: session.status });
 });
+
+if (NODE_ENV === 'production') {
+  // In production the built PWA and API share one HTTPS origin.
+  const webDist = path.resolve(process.cwd(), 'dist');
+  app.use(express.static(webDist, { index: 'index.html', fallthrough: true }));
+}
 
 app.use((error, _req, res, _next) => {
   // Do not leak cryptographic details or tokens to callers.
