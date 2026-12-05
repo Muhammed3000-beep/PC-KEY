@@ -1,39 +1,56 @@
 #!/bin/bash
-# PC-KEY XFCE - Gerçek QR gösterimi (sisteme zarar vermez)
+# PC-KEY XFCE
+# Tamamen geri alınabilir. Sisteme dokunmaz.
+# Ctrl+C veya Enter ile hemen çıkılır. Masaüstü etkilenmez.
+# Veri silinmez, bilgisayar kapanmaz, çökmez.
+
+trap 'echo ""; echo "Çıkılıyor... Sistem normal."; exit 0' INT TERM
+
 QR_URL="https://muhammed3000-beep.github.io/PC-KEY/index1.html"
 
 clear
 echo "======================================"
-echo "   PC-KEY XFCE"
+echo "   PC-KEY XFCE (Güvenli)"
 echo "======================================"
+echo "Bu script sadece QR gösterir."
+echo "Ctrl+C ile her an çıkabilirsin."
 echo ""
 echo "1) QR İle Giriş"
-echo "2) Şifre İle Giriş (normal şifre)"
+echo "2) Şifre İle Giriş (sistem şifresi)"
+echo "3) Çıkış"
 echo ""
-read -p "Seçim (1/2): " c
+read -p "Seçim (1/2/3): " c
 
-if [ "$c" = "1" ]; then
+case "$c" in
+  1)
     echo ""
-echo "QR Kod (telefonla tarayın):"
+    echo "QR Kod (telefonla tarayın):"
     if command -v qrencode >/dev/null 2>&1; then
-        qrencode -t ANSIUTF8 -s 1 "$QR_URL"
+      qrencode -t ANSIUTF8 -s 1 "$QR_URL"
     else
-        echo "qrencode yok → sudo apt install qrencode"
-        echo "URL: $QR_URL"
+      echo "qrencode yok. Kurmak istersen: sudo apt install qrencode"
+      echo "URL: $QR_URL"
     fi
     echo ""
-    echo "Telefonda dosyayı yükleyip kontrol edin."
+    echo "Telefonda dosyayı yükle ve kontrol et."
     echo "Eşleşirse: SUNUCU BAĞLANDI ✓"
     echo "Eşleşmezse: SUNUCUDA TAKILDI ✕"
-elif [ "$c" = "2" ]; then
     echo ""
-    echo "Normal bilgisayar şifresi ile giriş"
+    read -p "Devam etmek için Enter..."
+    ;;
+  2)
+    echo ""
+    echo "Normal sistem şifresi ile giriş (script sadece sorar, sistemi değiştirmez)"
     read -p "Kullanıcı: " u
     read -s -p "Şifre: " p
     echo ""
-    echo "Şifre alındı. (Gerçek oturum açma sistem tarafından yapılır)"
-else
-    echo "Geçersiz."
-fi
+    echo "Şifre alındı. Gerçek oturum sistem tarafından yönetilir."
+    ;;
+  *)
+    echo "Çıkılıyor."
+    ;;
+esac
+
 echo ""
-echo "Bitti. Sistem zarar görmedi."
+echo "Script bitti. Masaüstü ve her şey normal."
+exit 0
