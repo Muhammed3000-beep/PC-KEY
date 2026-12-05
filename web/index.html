@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PC-KEY | Bağlantı Oluştur</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, sans-serif; background: #0f172a; color: #e2e8f0; margin: 0; padding: 20px; }
+    .card { max-width: 520px; margin: 30px auto; background: #1e293b; padding: 28px; border-radius: 16px; }
+    h1 { text-align: center; margin-top: 0; }
+    label { display: block; margin: 16px 0 6px; font-weight: 600; }
+    input, select { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #334155; background: #0f172a; color: white; font-size: 16px; }
+    button { width: 100%; margin-top: 20px; padding: 14px; background: #22c55e; color: white; border: none; border-radius: 8px; font-size: 17px; font-weight: bold; cursor: pointer; }
+    button:hover { background: #16a34a; }
+    .note { color: #94a3b8; font-size: 14px; }
+    .status { margin-top: 18px; text-align: center; }
+    .success { color: #22c55e; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>PC-KEY Bağlantı</h1>
+
+    <label>Cihaz Adı:</label>
+    <input type="text" id="deviceName" value="İphone11" placeholder="Cihaz adı">
+
+    <label>Cihazı USB'ye Bağlayın</label>
+    <p class="note">USB bağlıyken butona basın. Bağlantı dosyası indirilecek.</p>
+
+    <label>Sürüm Seçin:</label>
+    <select id="version">
+      <option value="xfce">XFCE</option>
+      <option value="gnome">GNOME</option>
+      <option value="etap">ETAP</option>
+    </select>
+
+    <button onclick="create()">Bağlantıyı Oluştur</button>
+    <div class="status" id="status"></div>
+  </div>
+
+  <script>
+    function create() {
+      const name = document.getElementById('deviceName').value.trim() || 'Cihaz';
+      const version = document.getElementById('version').value;
+      const code = 'PK-' + Math.random().toString(36).substring(2, 10).toUpperCase();
+
+      const data = {
+        deviceName: name,
+        version: version,
+        connectionCode: code,
+        type: "pc-key-connection",
+        createdAt: new Date().toISOString()
+      };
+
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `pc-key-${version}-${name.replace(/\s+/g,'_')}.json`;
+      a.click();
+
+      document.getElementById('status').innerHTML =
+        `<div class="success">✓ Dosya oluşturuldu<br>Kod: <b>${code}</b><br>USB'ye kopyalayın</div>`;
+    }
+  </script>
+</body>
+</html>
