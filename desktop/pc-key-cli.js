@@ -40,7 +40,11 @@ async function enroll() {
 
 async function login() {
   if (!desktopToken) throw new Error('PC_KEY_DESKTOP_TOKEN is required.');
-  const data = await request('/api/v1/desktop/login-sessions', { token: desktopToken, method: 'POST', body: {} });
+  const data = await request('/api/v1/desktop/login-sessions', {
+    token: desktopToken,
+    method: 'POST',
+    body: { deviceLabel: process.env.PC_KEY_DEVICE_NAME || 'Pardus bilgisayarı' }
+  });
   printQr(data.loginUrl);
   console.log(`Waiting up to ${data.expiresInSeconds} seconds for phone approval...`);
 
