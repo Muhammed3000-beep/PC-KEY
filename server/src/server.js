@@ -40,8 +40,15 @@ if (NODE_ENV === 'production' && !EXPECTED_ORIGIN.startsWith('https://')) {
   console.error('Production WebAuthn requires an HTTPS EXPECTED_ORIGIN.');
   process.exit(1);
 }
-if (new URL(APP_BASE_URL).hostname !== RP_ID) {
-  console.error('APP_BASE_URL hostname must match RP_ID.');
+const appOrigin = new URL(APP_BASE_URL);
+const expectedOriginUrl = new URL(EXPECTED_ORIGIN);
+if (appOrigin.hostname !== RP_ID || expectedOriginUrl.hostname !== RP_ID ||
+    appOrigin.origin !== expectedOriginUrl.origin) {
+  console.error('APP_BASE_URL and EXPECTED_ORIGIN must use the same origin whose hostname equals RP_ID.');
+  process.exit(1);
+}
+if (NODE_ENV === 'production' && appOrigin.protocol !== 'https:') {
+  console.error('Production APP_BASE_URL must use HTTPS.');
   process.exit(1);
 }
 
@@ -298,7 +305,7 @@ app.post('/api/v1/login-sessions/:id/verify', async (req, res, next) => {
 app.get('/api/v1/desktop/login-sessions/:id', requireToken(DESKTOP_TOKEN), (req, res) => {
   const session = db.prepare('SELECT * FROM login_sessions WHERE id = ?').get(req.params.id);
   if (!session) return res.status(404).json({ status: 'unknown' });
-  if (session.expires_at <= now() && session.status === 'pending') {
+  if (session.expires_at <= now() && ['pending', 'approved'].includes(session.status)) {
     db.prepare("UPDATE login_sessions SET status = 'expired' WHERE id = ?").run(req.params.id);
     return res.json({ status: 'expired' });
   }
