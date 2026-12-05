@@ -60,7 +60,7 @@ app.use(express.json({ limit: '48kb', strict: true }));
 
 const apiLimiter = rateLimit({
   windowMs: 60_000,
-  limit: 40,
+  limit: 120,
   standardHeaders: 'draft-7',
   legacyHeaders: false
 });
