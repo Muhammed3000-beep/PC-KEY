@@ -1,0 +1,20 @@
+services:
+  pc-key:
+    build: .
+    container_name: pc-key
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: 3000
+      DB_PATH: /data/pc-key.sqlite
+    ports:
+      # Keep the app private on the host. Put a trusted HTTPS reverse proxy/tunnel in front.
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - pc-key-data:/data
+
+volumes:
+  pc-key-data:
