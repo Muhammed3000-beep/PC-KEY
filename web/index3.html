@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PC-KEY ETAP</title>
+  <style>
+    body { font-family: system-ui; background:#0f172a; color:#e2e8f0; text-align:center; padding:30px 15px; margin:0; }
+    .box { max-width:440px; margin:auto; background:#1e293b; padding:28px; border-radius:16px; }
+    .status { font-size:20px; margin:20px 0; min-height:100px; line-height:1.6; }
+    .ok { color:#22c55e; font-size:26px; }
+    .fail { color:#ef4444; font-size:26px; }
+    input[type=file] { margin:12px 0; }
+    button { padding:12px 28px; background:#3b82f6; color:white; border:none; border-radius:8px; font-size:16px; cursor:pointer; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>ETAP QR Giriş</h2>
+    <p>Bağlantı dosyasını seç</p>
+    <input type="file" id="file" accept=".json">
+    <br>
+    <button onclick="check()">Dosyayı Kontrol Et</button>
+    <div class="status" id="status">QR tarandı. Dosya bekleniyor...</div>
+  </div>
+  <script>
+    const VERSION = 'etap';
+    const status = document.getElementById('status');
+    const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+    async function check() {
+      const f = document.getElementById('file').files[0];
+      if (!f) { status.textContent = 'Dosya seçin'; return; }
+
+      status.textContent = 'SUNUCU KONTROL EDİLİYOR...';
+      await sleep(700);
+      status.textContent = 'SUNUCU BAĞLANIYOR...';
+      await sleep(700);
+      status.textContent = 'GEREKLİ DOSYALAR KONTROL EDİLİYOR...';
+      await sleep(700);
+      status.textContent = 'DOSYALAR KONTROL EDİLİYOR...';
+      await sleep(700);
+      status.textContent = 'BULUT KONTROL EDİLİYOR...';
+      await sleep(800);
+
+      try {
+        const data = JSON.parse(await f.text());
+        const res = await fetch('registry.json');
+        const registry = await res.json();
+
+        const ok = registry.devices.some(d =>
+          d.version === VERSION &&
+          d.deviceName === data.deviceName &&
+          d.connectionCode === data.connectionCode &&
+          data.type === 'pc-key-connection'
+        );
+
+        status.innerHTML = ok
+          ? '<div class="ok">SUNUCU BAĞLANDI...<br>✓<br>Bilgisayar Açılır</div>'
+          : '<div class="fail">SUNUCUDA TAKILDI...<br>✕</div>';
+      } catch (e) {
+        status.innerHTML = '<div class="fail">SUNUCUDA TAKILDI...<br>✕<br>Dosya veya kayıt hatası</div>';
+      }
+    }
+  </script>
+</body>
+</html>
