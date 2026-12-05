@@ -3,12 +3,11 @@ import 'dotenv/config';
 import qrcode from 'qrcode-terminal';
 
 const apiUrl = process.env.PC_KEY_API_URL;
-const appUrl = process.env.PC_KEY_APP_URL;
 const adminToken = process.env.PC_KEY_ADMIN_TOKEN;
 const desktopToken = process.env.PC_KEY_DESKTOP_TOKEN;
 
-if (!apiUrl || !appUrl) {
-  console.error('Set PC_KEY_API_URL and PC_KEY_APP_URL.');
+if (!apiUrl) {
+  console.error('Set PC_KEY_API_URL.');
   process.exit(2);
 }
 
