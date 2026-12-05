@@ -4,7 +4,7 @@
 - [x] WebAuthn API and SQLite data model scaffolded.
 - [x] iPhone-friendly PWA companion scaffolded.
 - [x] CLI test harness for enrollment and QR login approval scaffolded.
-- [ ] Install dependencies and run syntax/build checks in the target environment.
+- [x] GitHub Actions installed dependencies and passed JavaScript syntax checks, the Vite build, and an API startup/health smoke test.
 - [ ] Deploy API + web app behind HTTPS with persistent storage.
 - [ ] Test iPhone 11 platform passkey behavior in strict single-device mode.
 - [ ] Add automated API tests (registration, assertion, expiry, replay, revocation).
