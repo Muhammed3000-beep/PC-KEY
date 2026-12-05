@@ -2,7 +2,7 @@ import 'dotenv/config';
 import crypto from 'node:crypto';
 import path from 'node:path';
 import express from 'express';
-import helmet from 'helmet';
+import helmet from 'helmet';\nimport cors from 'cors';
 import rateLimit from 'express-rate-limit';
 import {
   generateRegistrationOptions,
@@ -55,6 +55,12 @@ if (NODE_ENV === 'production' && appOrigin.protocol !== 'https:') {
 
 const app = express();
 app.disable('x-powered-by');
+app.use(cors({
+  origin: EXPECTED_ORIGIN,
+  methods: ['GET', 'POST', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
+  maxAge: 600
+}));
 app.use(helmet());
 app.use(express.json({ limit: '48kb', strict: true }));
 
