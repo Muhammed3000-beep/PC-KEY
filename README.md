@@ -3,7 +3,7 @@
 PC KEY is an experimental, password-preserving phone approval project for Pardus XFCE / LightDM.
 
 > **Status: development scaffold — not ready to protect or unlock a real desktop.**
-> The current code implements a WebAuthn/passkey enrollment and login-approval service plus a small iPhone-friendly web companion. It does **not** yet integrate with LightDM/PAM, and it must not be installed as a replacement greeter.
+> The current code implements a WebAuthn/passkey enrollment and login-approval service plus a small iPhone-friendly web companion. GitHub Actions currently passes dependency installation, JavaScript syntax, web build, and API health smoke checks. It does **not** yet integrate with LightDM/PAM, and it must not be installed as a replacement greeter.
 
 ## Goal
 
