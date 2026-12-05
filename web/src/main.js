@@ -7,7 +7,8 @@ import {
 import './style.css';
 
 const root = document.querySelector('#app');
-const api = '/api/v1';
+const configuredApiBase = import.meta.env.VITE_API_BASE_URL?.replace(/\\/+$/, '') || (import.meta.env.DEV ? '' : null);
+const api = configuredApiBase === null ? null : `${configuredApiBase}/api/v1`;
 
 function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, (ch) => ({
@@ -146,7 +147,7 @@ async function showHome() {
       <div><span class="feature-dot"></span><span>Telefon doğrulaması WebAuthn ile yapılır</span></div>
       <div><span class="feature-dot"></span><span>Katı mod eşitlenebilir passkey'leri reddeder</span></div>
     </div>
-    <div class="status" data-message>${supported ? (platformAvailable ? 'Bu cihazda platform doğrulayıcı mevcut.' : 'Tarayıcıda yerel doğrulayıcı bulunamadı.') : 'Bu tarayıcı WebAuthn desteklemiyor.'}</div>
+    <div class="status" data-message>${!api ? 'GitHub Pages arayüzü hazır; doğrulama API sunucusu yapılandırılmadı.' : (supported ? (platformAvailable ? 'Bu cihazda platform doğrulayıcı mevcut.' : 'Tarayıcıda yerel doğrulayıcı bulunamadı.') : 'Bu tarayıcı WebAuthn desteklemiyor.')}</div>
     <p class="small-note">Bu web uygulaması test/eşleştirme içindir. Henüz Pardus giriş ekranını açmaz.</p>
   `);
 }
@@ -159,7 +160,7 @@ async function route() {
 }
 
 if ('serviceWorker' in navigator && import.meta.env.PROD) {
-  navigator.serviceWorker.register('/sw.js').catch(() => {});
+  navigator.serviceWorker.register(import.meta.env.BASE_URL + 'sw.js').catch(() => {});
 }
 route().catch((error) => {
   setView(`<h1>PC KEY açılamadı</h1><p class="status" data-message>${escapeHtml(error.message)}</p>`);
