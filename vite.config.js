@@ -1,6 +1,9 @@
 import { defineConfig } from 'vite';
 
 export default defineConfig({
+  // GitHub project pages live below /<repository>/.
+  // Use the root path for local development.
+  base: process.env.PC_KEY_PAGES === 'true' ? '/PC-KEY/' : '/',
   root: 'web',
   publicDir: 'public',
   server: {
