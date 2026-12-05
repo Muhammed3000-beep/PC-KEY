@@ -64,3 +64,7 @@ Run the server in a trusted environment. Use the admin-only enrollment command w
 ## License
 
 No license has been selected yet. All rights reserved by the repository owner until a license is added.
+
+## Deployment
+
+A Dockerfile and Compose configuration are included. See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for HTTPS, domain, secret, and persistent-volume requirements. Do not expose the service publicly over plain HTTP.
