@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a1020">
+  <title>BOS • Güvenli Giriş</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js"></script>
+</head>
+<body class="lock-body">
+  <main class="lock-shell">
+    <div class="brand-mark">BOS</div>
+    <p class="eyebrow">OPERATING ENVIRONMENT</p>
+    <h1>Hoş geldin.</h1>
+    <p class="muted intro">Bilgisayarına giriş yapmak için bu QR kodu telefonunun kamerasıyla okut.</p>
+    <section class="qr-card" aria-live="polite">
+      <div id="qr-loading" class="qr-placeholder">Güvenli bağlantı hazırlanıyor…</div>
+      <canvas id="qr-canvas" width="280" height="280" hidden></canvas>
+    </section>
+    <div id="state" class="state">Telefon onayı bekleniyor</div>
+    <p id="phone-hint" class="muted phone-hint">Telefon ve bilgisayar aynı Wi-Fi ağına bağlı olmalı.</p>
+    <div class="lock-actions">
+      <button id="new-qr" class="button secondary" type="button">Yeni QR oluştur</button>
+      <button id="demo-home" class="text-button" type="button">Giriş ekranında kal</button>
+    </div>
+    <p class="footnote">QR kod tek kullanımlıktır ve 150 saniyede geçersiz olur.</p>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
