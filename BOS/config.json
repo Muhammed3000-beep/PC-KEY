@@ -1,0 +1,8 @@
+{
+  "name": "BOS",
+  "version": "1.1.0",
+  "port": 8765,
+  "host": "0.0.0.0",
+  "session_ttl_seconds": 150,
+  "qr_login": "same_wifi_phone_approval"
+}
