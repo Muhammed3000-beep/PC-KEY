@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a1020">
+  <title>BOS • Telefon Onayı</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="phone-body">
+  <main class="phone-shell">
+    <div class="brand-mark small">BOS</div>
+    <p class="eyebrow">MOBİL GÜVENLİK ONAYI</p>
+    <h1>Bilgisayar girişini onayla</h1>
+    <p class="muted">Bu istek, aynı Wi-Fi ağına bağlı BOS bilgisayarından geldi.</p>
+    <div class="approval-device"><span class="device-icon">▣</span><div><strong>BOS masaüstü</strong><small>QR ile oturum açma isteği</small></div></div>
+    <div id="phone-status" class="state">Onay bekleniyor.</div>
+    <button id="approve" class="button primary" type="button">Girişi onayla</button>
+    <p class="footnote">Bu isteği sen başlatmadıysan onaylama. QR isteği kısa süre sonra geçersiz olur.</p>
+  </main>
+  <script>
+    const statusBox = document.getElementById('phone-status');
+    const approveButton = document.getElementById('approve');
+    const token = new URLSearchParams(location.search).get('token');
+
+    if (!token || !/^[A-Za-z0-9_-]{30,80}$/.test(token)) {
+      statusBox.textContent = 'Geçersiz QR bağlantısı. Bilgisayardan yeni QR oluştur.';
+      statusBox.classList.add('error');
+      approveButton.disabled = true;
+    }
+
+    approveButton.addEventListener('click', async () => {
+      if (!token) return;
+      approveButton.disabled = true;
+      approveButton.textContent = 'Kontrol ediliyor…';
+      try {
+        const response = await fetch('/api/approve', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          cache: 'no-store',
+          body: JSON.stringify({token})
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.message || 'QR bağlantısı geçersiz veya süresi dolmuş.');
+        statusBox.textContent = '✓ Giriş onaylandı. Bilgisayarına dönebilirsin.';
+        statusBox.classList.add('success');
+        approveButton.textContent = 'Onaylandı';
+      } catch (error) {
+        statusBox.textContent = error.message;
+        statusBox.classList.add('error');
+        approveButton.disabled = false;
+        approveButton.textContent = 'Tekrar dene';
+      }
+    });
+  </script>
+</body>
+</html>
